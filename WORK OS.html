@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WORK OS</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101010">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WORK OS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101010;--bg2:#1B1B1B;--accent:#D8B66B;--text:#FFFFFF;--muted:#A0A0A0;
+  --line:rgba(255,255,255,.08);--danger:#E5736B;--ok:#8FBF8F;
+  --r:18px;--r-sm:12px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;
+  --serif:"Fraunces","Georgia",serif;--sans:"Manrope","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[dir=rtl] body,[dir=rtl] .serif{font-family:"Noto Sans Arabic",var(--sans)}
+#root{min-height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+
+/* layout */
+.app{display:flex;min-height:100vh}
+.side{position:sticky;top:0;align-self:flex-start;height:100vh;width:248px;flex:none;background:var(--bg2);border-inline-end:1px solid var(--line);padding:var(--s3) var(--s2);display:none;flex-direction:column;gap:4px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;padding:4px 12px var(--s3);color:var(--text)}
+.logo{width:40px;height:40px;flex:none;object-fit:contain}
+.mtop{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;margin-bottom:var(--s2)}
+.mtop .logo{width:30px;height:30px}
+@media (min-width:900px){.mtop{display:none}}
+.brand b{color:var(--accent);font-weight:600}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:var(--r-sm);color:var(--muted);cursor:pointer;text-align:start;transition:background .15s,color .15s}
+.nav-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-btn[aria-current=page]{background:rgba(216,182,107,.12);color:var(--accent)}
+.nav-btn svg{width:20px;height:20px;flex:none}
+.main{flex:1;min-width:0;padding:var(--s3) var(--s2) 104px}
+.wrap{max-width:1040px;margin:0 auto}
+.bottom{position:fixed;inset:auto 0 0 0;background:rgba(27,27,27,.96);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;scrollbar-width:none}
+.bottom::-webkit-scrollbar{display:none}
+.bottom .nav-btn{flex:1 0 64px;flex-direction:column;gap:3px;padding:8px 4px;font-size:11px;text-align:center;min-height:52px;justify-content:center}
+@media (min-width:640px){.main{padding:var(--s3) var(--s3) 104px}}
+@media (min-width:900px){.side{display:flex}.bottom{display:none}.main{padding:var(--s4) var(--s4)}}
+
+/* components */
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}
+h2{font-size:16px;font-weight:600;margin:0 0 var(--s1)}
+.sub{color:var(--muted);margin:0 0 var(--s3)}
+.grid{display:grid;gap:var(--s2);grid-template-columns:1fr}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+.card.span{grid-column:1/-1}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--accent)}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:var(--s2)}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-sm);border:1px solid var(--line);background:transparent;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:rgba(216,182,107,.5)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#101010;font-weight:600}
+.btn.gold:hover{background:#e3c780}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover{border-color:var(--danger)}
+.btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(216,182,107,.1)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.field{display:block;margin-bottom:var(--s2)}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text],textarea{width:100%;min-height:44px;padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm)}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;resize:vertical}
+.msg{margin-top:var(--s1);font-size:14px}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--danger)}
+.note{border-inline-start:2px solid var(--accent);padding:4px var(--s2);color:var(--muted);font-size:14px;margin:var(--s2) 0}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s1)}
+@media (min-width:640px){.actions{grid-template-columns:repeat(4,1fr)}}
+.actions .btn{flex-direction:column;min-height:76px;gap:6px;font-size:13px;color:var(--text)}
+.actions svg{width:20px;height:20px;color:var(--accent)}
+.stage{display:inline-block;margin-top:var(--s2);font-size:13px;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+/* ---------- calculator (Mifflin-St Jeor) ---------- */
+const calc=p=>{
+  const bmr=10*p.weight+6.25*p.height-5*p.age+(p.sex==="m"?5:-161);
+  const tdee=bmr*({1:1.2,2:1.375,3:1.55,4:1.725}[p.activity]||1.375);
+  const hm=p.height/100,bmi=p.weight/(hm*hm);
+  let goal=p.goal,note=null;
+  if(goal==="lose"&&(p.age<18||bmi<18.5)){goal="maintain";note="limited"}
+  let k=goal==="lose"?tdee*.8:goal==="gain"?tdee*1.1:tdee;
+  const floor=p.sex==="m"?1500:1200;
+  if(goal==="lose"&&k<floor){k=Math.min(floor,tdee);note="floor"}
+  k=Math.round(k/10)*10;
+  const protein=Math.round(p.weight*({lose:2,maintain:1.6,gain:1.8}[goal]));
+  const fat=Math.round(k*.25/9);
+  const carbs=Math.max(0,Math.round((k-protein*4-fat*9)/4));
+  return {bmr:Math.round(bmr),tdee:Math.round(tdee),kcal:k,protein,fat,carbs,
+    sugar:Math.round(k*.1/4),fiber:Math.round(k/1000*14),water:Math.round(p.weight*35/100)/10,
+    bmi:Math.round(bmi*10)/10,goal,note};
+};
+
+/* ---------- workout generator (rule-based, runs offline) ---------- */
+const EX={
+ pushup:["Push-ups","تمارين الضغط","Şınav"],pike:["Pike push-ups","ضغط البايك","Pike şınav"],dips:["Chair dips","غطس على الكرسي","Sandalye dips"],
+ bench:["Bench press","ضغط البنش","Bench press"],ohp:["Overhead press","ضغط الأكتاف","Omuz press"],incl:["Incline dumbbell press","ضغط دمبل مائل","Eğimli dambıl press"],pushd:["Triceps pushdown","ترايسبس كابل","Triceps pushdown"],
+ row:["Backpack row","سحب بالحقيبة","Çanta ile kürek"],supm:["Superman hold","تمرين سوبرمان","Superman"],pull:["Pull-ups or doorway rows","عقلة أو سحب بالباب","Barfiks veya kapı row"],
+ lat:["Lat pulldown","سحب علوي","Lat pulldown"],crow:["Seated cable row","سحب كابل جالس","Oturarak kablo row"],curl:["Dumbbell curl","كيرل دمبل","Dambıl curl"],
+ squat:["Bodyweight squat","سكوات بوزن الجسم","Vücut ağırlığı squat"],lunge:["Walking lunges","اندفاع للأمام","Yürüyüş lunge"],bridge:["Glute bridge","جسر الأرداف","Kalça köprüsü"],calf:["Calf raises","رفع السمانة","Baldır kaldırma"],
+ bsquat:["Barbell squat","سكوات بالبار","Barbell squat"],lpress:["Leg press","ضغط الأرجل","Leg press"],rdl:["Romanian deadlift","ديدلفت روماني","Romanian deadlift"],
+ plank:["Plank","بلانك","Plank"],leg:["Lying leg raises","رفع الأرجل","Bacak kaldırma"]
+};
+const POOL={
+ push:{home:["pushup","pike","dips"],gym:["bench","ohp","incl","pushd"]},
+ pull:{home:["row","pull","supm"],gym:["lat","crow","curl"]},
+ legs:{home:["squat","lunge","bridge","calf"],gym:["bsquat","lpress","rdl","calf"]},
+ core:{home:["plank","leg"],gym:["plank","leg"]}
+};
+const DAYTYPE={
+ full:[["legs",1],["push",1],["pull",1],["core",1]],
+ upper:[["push",2],["pull",2]],
+ lower:[["legs",3],["core",1]],
+ push:[["push",3],["core",1]],
+ pull:[["pull",3],["core",1]],
+ legs:[["legs",3],["core",1]]
+};
+const SPLITS={
+ 2:[[1,"full"],[4,"full"]],
+ 3:[[1,"full"],[3,"full"],[5,"full"]],
+ 4:[[1,"upper"],[2,"lower"],[4,"upper"],[5,"lower"]],
+ 5:[[1,"push"],[2,"pull"],[3,"legs"],[5,"upper"],[6,"lower"]],
+ 6:[[1,"push"],[2,"pull"],[3,"legs"],[4,"push"],[5,"pull"],[6,"legs"]]
+};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r)=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const generate=(p,seed)=>{
+  const r=rng(seed),g=calc(p).goal,where=p.equip==="gym"?"gym":"home";
+  const reps=g==="gain"?(where==="gym"?"6-10":"10-15"):g==="lose"?"12-15":"10-12";
+  const sets=p.level==="beg"?3:4;
+  const days=(SPLITS[p.days]||SPLITS[3]).map(([wd,type])=>{
+    const ex=[];
+    DAYTYPE[type].forEach(([pat,n])=>{
+      shuffle(POOL[pat][where],r).slice(0,n).forEach(id=>{
+        if(pat==="core")ex.push({id,sets:3,reps:id==="plank"?"30-45s":"12-15"});
+        else ex.push({id,sets,reps:id==="calf"?"15-20":reps});
+      });
+    });
+    return {wd,type,ex};
+  });
+  return {seed,rest:g==="gain"?90:60,days};
+};
+
+const {useState,useEffect,useRef,useCallback}=React;
+const html=htm.bind(React.createElement);
+const LANGS=[["en","English","en-GB",0],["ar","العربية","ar",1],["tr","Türkçe","tr-TR",2]];
+const T={
+en:{
+ nav:{home:"Home",workout:"Workout",nutrition:"Nutrition",settings:"Settings"},
+ morning:"Good morning",afternoon:"Good afternoon",evening:"Good evening",
+ g:{title:"Let's set you up",sub:"A few details so WORK OS can build your plan and work out your calories. Everything stays on this device and is never uploaded.",name:"Name",age:"Age",height:"Height (cm)",weight:"Weight (kg)",sex:"Sex",m:"Male",f:"Female",activity:"Daily activity",a1:"Mostly sitting",a2:"Light (walking, 1-3 workouts)",a3:"Moderate (3-5 workouts)",a4:"Very active (6-7 workouts or physical job)",goal:"Goal",lose:"Lose fat",maintain:"Maintain",gain:"Build muscle",days:"Training days per week",level:"Level",beg:"Beginner",int:"Intermediate",equip:"Where do you train",home:"Home, no equipment",gym:"Gym",start:"Build my plan",save:"Save changes",cancel:"Cancel",minor:"Under 18: calories stay at maintenance so growth and health come first.",eName:"Enter your name (up to 40 characters).",eAge:"Age must be a whole number from 13 to 80.",eH:"Height must be 120 to 230 cm.",eW:"Weight must be 30 to 250 kg."},
+ today:"Today",restDay:"Rest day. Walk, stretch and drink water.",trainToday:"Training today",markDone:"Mark as done",undo:"Undo",doneToday:"Done today",week:"This week",sessions:"sessions",target:"Daily target",protein:"Protein",water:"Water",bmi:"BMI",open:"Open plan",
+ plan:"Your weekly plan",regen:"Shuffle exercises",setsW:"sets",rest:"rest",warm:"Warm up for 5 minutes: easy cardio and joint circles.",finLose:"Finish with 15 minutes of brisk walking or light cardio.",finOther:"Finish with 5 minutes of stretching.",howto:"Choose weights where the last 2 reps are hard but clean. Add a little weight or one rep each week.",
+ types:{full:"Full body",upper:"Upper body",lower:"Lower body",push:"Push",pull:"Pull",legs:"Legs"},
+ n:{title:"Nutrition and calories",bmr:"Resting burn (BMR)",tdee:"Daily burn (TDEE)",kcal:"Calories to eat",carbs:"Carbs",fat:"Fat",sugar:"Added sugar (max)",fiber:"Fiber (min)",lit:"L",g:"g",kc:"kcal",how:"How it is calculated",howText:"BMR uses the Mifflin-St Jeor formula, multiplied by your activity level to get TDEE. Fat loss eats 20% below TDEE and muscle gain 10% above. Protein is 1.6 to 2 g per kg, fat is 25% of calories, carbs fill the rest, and added sugar is capped at 10% of calories.",meals:"Meal split",b:"Breakfast",l:"Lunch",d:"Dinner",s:"Snacks",updW:"Update weight (kg)",apply:"Apply",limited:"Your goal is held at maintenance because of your age or BMI. Please talk to a doctor before cutting calories.",floor:"Calories were raised to a safe minimum.",est:"These are estimates, not medical advice."},
+ s:{lang:"Language",edit:"Edit profile",data:"Your data",note:"Everything is stored in this browser on this device. It does not sync between devices, so export a backup before switching phones or clearing browser data.",export:"Create backup",copy:"Copy",copied:"Copied to clipboard.",copyFail:"Copy failed. Select the text and copy it manually.",import:"Restore from backup",ph:"Paste backup text here, or choose a file",file:"Choose file",restore:"Restore",restored:"Backup restored.",bad:"This is not a valid WORK OS backup.",reset:"Reset all data",ask:"Delete everything on this device? This cannot be undone.",yes:"Yes, delete all",cancel:"Cancel",done:"All data deleted."},
+ saveErr:"Could not save to this browser's storage. Changes may be lost when you close the tab.",loading:"Loading…"
+},
+ar:{
+ nav:{home:"الرئيسية",workout:"التمرين",nutrition:"التغذية",settings:"الإعدادات"},
+ morning:"صباح الخير",afternoon:"مساء الخير",evening:"مساء الخير",
+ g:{title:"لنجهّز حسابك",sub:"بعض المعلومات ليبني WORK OS خطتك ويحسب سعراتك. كل شيء يبقى على هذا الجهاز ولا يُرفع إلى أي مكان.",name:"الاسم",age:"العمر",height:"الطول (سم)",weight:"الوزن (كغ)",sex:"الجنس",m:"ذكر",f:"أنثى",activity:"نشاطك اليومي",a1:"جلوس أغلب اليوم",a2:"خفيف (مشي، 1-3 تمارين)",a3:"متوسط (3-5 تمارين)",a4:"نشيط جدًا (6-7 تمارين أو عمل بدني)",goal:"الهدف",lose:"حرق الدهون",maintain:"تثبيت الوزن",gain:"بناء العضل",days:"أيام التمرين بالأسبوع",level:"المستوى",beg:"مبتدئ",int:"متوسط",equip:"أين تتمرن",home:"في البيت بدون أدوات",gym:"النادي",start:"ابنِ خطتي",save:"حفظ التغييرات",cancel:"إلغاء",minor:"تحت 18 سنة: تبقى السعرات عند مستوى التثبيت لأن النمو والصحة أولًا.",eName:"اكتب اسمك (حتى 40 حرفًا).",eAge:"العمر رقم صحيح من 13 إلى 80.",eH:"الطول من 120 إلى 230 سم.",eW:"الوزن من 30 إلى 250 كغ."},
+ today:"اليوم",restDay:"يوم راحة. امشِ وتمدد واشرب ماء.",trainToday:"تمرين اليوم",markDone:"تم التمرين",undo:"تراجع",doneToday:"تم اليوم",week:"هذا الأسبوع",sessions:"حصص",target:"الهدف اليومي",protein:"البروتين",water:"الماء",bmi:"مؤشر الكتلة",open:"افتح الخطة",
+ plan:"خطتك الأسبوعية",regen:"بدّل التمارين",setsW:"مجموعات",rest:"راحة",warm:"سخّن 5 دقائق: كارديو خفيف وتدوير المفاصل.",finLose:"اختم بـ15 دقيقة مشي سريع أو كارديو خفيف.",finOther:"اختم بـ5 دقائق تمدد.",howto:"اختر وزنًا يجعل آخر تكرارين صعبين لكن بشكل سليم. زِد وزنًا قليلًا أو تكرارًا كل أسبوع.",
+ types:{full:"كامل الجسم",upper:"الجزء العلوي",lower:"الجزء السفلي",push:"دفع",pull:"سحب",legs:"أرجل"},
+ n:{title:"التغذية والسعرات",bmr:"الحرق أثناء الراحة (BMR)",tdee:"الحرق اليومي (TDEE)",kcal:"السعرات المطلوبة",carbs:"الكربوهيدرات",fat:"الدهون",sugar:"السكر المضاف (أقصى حد)",fiber:"الألياف (أدنى حد)",lit:"لتر",g:"غ",kc:"سعرة",how:"كيف تُحسب الأرقام",howText:"يُحسب BMR بمعادلة ميفلين سانت جيور ثم يُضرب بمستوى نشاطك للحصول على TDEE. حرق الدهون يأكل 20% أقل من TDEE وبناء العضل 10% أكثر. البروتين من 1.6 إلى 2 غ لكل كغ، والدهون 25% من السعرات، والكربوهيدرات الباقي، والسكر المضاف حده 10% من السعرات.",meals:"توزيع الوجبات",b:"الفطور",l:"الغداء",d:"العشاء",s:"وجبات خفيفة",updW:"حدّث الوزن (كغ)",apply:"تطبيق",limited:"هدفك مثبّت على التثبيت بسبب عمرك أو مؤشر الكتلة. استشر طبيبًا قبل تقليل السعرات.",floor:"رُفعت السعرات إلى حد أدنى آمن.",est:"هذه تقديرات وليست نصيحة طبية."},
+ s:{lang:"اللغة",edit:"تعديل بياناتي",data:"بياناتك",note:"كل شيء يُحفظ داخل هذا المتصفح على هذا الجهاز ولا يتزامن بين الأجهزة، لذلك أنشئ نسخة احتياطية قبل تغيير الهاتف أو مسح بيانات المتصفح.",export:"إنشاء نسخة احتياطية",copy:"نسخ",copied:"تم النسخ.",copyFail:"تعذّر النسخ. حدّد النص وانسخه يدويًا.",import:"استعادة من نسخة احتياطية",ph:"الصق نص النسخة هنا أو اختر ملفًا",file:"اختيار ملف",restore:"استعادة",restored:"تمت استعادة النسخة.",bad:"هذه ليست نسخة صالحة لـ WORK OS.",reset:"مسح كل البيانات",ask:"هل تريد حذف كل شيء على هذا الجهاز؟ لا يمكن التراجع.",yes:"نعم، احذف الكل",cancel:"إلغاء",done:"تم حذف كل البيانات."},
+ saveErr:"تعذّر الحفظ في تخزين المتصفح. قد تضيع تغييراتك عند إغلاق التبويب.",loading:"جارٍ التحميل…"
+},
+tr:{
+ nav:{home:"Ana sayfa",workout:"Antrenman",nutrition:"Beslenme",settings:"Ayarlar"},
+ morning:"Günaydın",afternoon:"İyi günler",evening:"İyi akşamlar",
+ g:{title:"Seni tanıyalım",sub:"WORK OS'un planını kurması ve kalorini hesaplaması için birkaç bilgi. Her şey bu cihazda kalır, hiçbir yere yüklenmez.",name:"Ad",age:"Yaş",height:"Boy (cm)",weight:"Kilo (kg)",sex:"Cinsiyet",m:"Erkek",f:"Kadın",activity:"Günlük aktivite",a1:"Çoğunlukla oturarak",a2:"Hafif (yürüyüş, haftada 1-3 antrenman)",a3:"Orta (3-5 antrenman)",a4:"Çok aktif (6-7 antrenman veya fiziksel iş)",goal:"Hedef",lose:"Yağ yak",maintain:"Koru",gain:"Kas yap",days:"Haftalık antrenman günü",level:"Seviye",beg:"Başlangıç",int:"Orta",equip:"Nerede çalışıyorsun",home:"Evde, ekipmansız",gym:"Salon",start:"Planımı oluştur",save:"Değişiklikleri kaydet",cancel:"Vazgeç",minor:"18 yaş altı: büyüme ve sağlık önce geldiği için kalori koruma düzeyinde kalır.",eName:"Adını yaz (en fazla 40 karakter).",eAge:"Yaş 13 ile 80 arasında tam sayı olmalı.",eH:"Boy 120 ile 230 cm arasında olmalı.",eW:"Kilo 30 ile 250 kg arasında olmalı."},
+ today:"Bugün",restDay:"Dinlenme günü. Yürü, esne ve su iç.",trainToday:"Bugünkü antrenman",markDone:"Tamamlandı",undo:"Geri al",doneToday:"Bugün tamam",week:"Bu hafta",sessions:"seans",target:"Günlük hedef",protein:"Protein",water:"Su",bmi:"VKİ",open:"Planı aç",
+ plan:"Haftalık planın",regen:"Hareketleri değiştir",setsW:"set",rest:"dinlenme",warm:"5 dakika ısın: hafif kardiyo ve eklem çevirmeleri.",finLose:"15 dakika tempolu yürüyüş veya hafif kardiyo ile bitir.",finOther:"5 dakika esneme ile bitir.",howto:"Son 2 tekrarın zor ama düzgün olduğu ağırlığı seç. Her hafta biraz ağırlık veya bir tekrar ekle.",
+ types:{full:"Tüm vücut",upper:"Üst vücut",lower:"Alt vücut",push:"İtiş",pull:"Çekiş",legs:"Bacak"},
+ n:{title:"Beslenme ve kalori",bmr:"Dinlenme yakımı (BMR)",tdee:"Günlük yakım (TDEE)",kcal:"Yenecek kalori",carbs:"Karbonhidrat",fat:"Yağ",sugar:"Eklenmiş şeker (en fazla)",fiber:"Lif (en az)",lit:"L",g:"g",kc:"kcal",how:"Nasıl hesaplanır",howText:"BMR, Mifflin-St Jeor formülüyle bulunur ve TDEE için aktivite düzeyinle çarpılır. Yağ yakımında TDEE'nin %20 altı, kas yapımında %10 üstü yenir. Protein kilo başına 1,6-2 g, yağ kalorinin %25'i, karbonhidrat kalanı, eklenmiş şeker en fazla kalorinin %10'u.",meals:"Öğün dağılımı",b:"Kahvaltı",l:"Öğle",d:"Akşam",s:"Ara öğün",updW:"Kiloyu güncelle (kg)",apply:"Uygula",limited:"Yaşın veya VKİ'n nedeniyle hedefin koruma düzeyinde tutuldu. Kalori kısmadan önce bir doktora danış.",floor:"Kalori güvenli bir alt sınıra yükseltildi.",est:"Bunlar tahmindir, tıbbi tavsiye değildir."},
+ s:{lang:"Dil",edit:"Profili düzenle",data:"Verilerin",note:"Her şey bu cihazda, bu tarayıcıda saklanır. Cihazlar arasında eşitlenmez; telefon değiştirmeden veya tarayıcı verilerini silmeden önce yedek al.",export:"Yedek oluştur",copy:"Kopyala",copied:"Panoya kopyalandı.",copyFail:"Kopyalanamadı. Metni seçip elle kopyala.",import:"Yedekten geri yükle",ph:"Yedek metnini buraya yapıştır veya dosya seç",file:"Dosya seç",restore:"Geri yükle",restored:"Yedek geri yüklendi.",bad:"Bu geçerli bir WORK OS yedeği değil.",reset:"Tüm verileri sıfırla",ask:"Bu cihazdaki her şey silinsin mi? Geri alınamaz.",yes:"Evet, hepsini sil",cancel:"Vazgeç",done:"Tüm veriler silindi."},
+ saveErr:"Tarayıcı depolamasına kaydedilemedi. Sekmeyi kapatırsan değişiklikler kaybolabilir.",loading:"Yükleniyor…"
+}};
+
+/* ---------- IndexedDB ---------- */
+const DB={
+  open(){return new Promise((res,rej)=>{if(!window.indexedDB){rej(new Error("no idb"));return}
+    const q=indexedDB.open("work-os",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  async get(){const db=await this.open();return new Promise((res,rej)=>{const r=db.transaction("kv").objectStore("kv").get("state");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async set(v){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,"state");t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+  async clear(){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").clear();t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+};
+const DEFAULTS={v:1,lang:"en",profile:null,plan:null,done:[]};
+const normalize=o=>{o=o&&typeof o==="object"?o:{};const r={...DEFAULTS,...o,lang:T[o.lang]?o.lang:"en",done:Array.isArray(o.done)?o.done.filter(x=>typeof x==="string"):[]};if(r.profile&&!r.plan)r.plan=generate(r.profile,1);return r};
+
+/* ---------- icons + logo ---------- */
+const P={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",workout:"M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12",
+ nutrition:"M12 21c-4 0-7-3-7-8 0-3 2-5 4-5 1.200 0 2 .6 3 .6s1.800-.6 3-.6c2 0 4 2 4 5 0 5-3 8-7 8zM12 8c0-2 1-4 3-5",
+ settings:"M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1.200l2-1.600-2-3.400-2.400 1a7 7 0 00-2-1.200L14 3h-4l-.5 2.600a7 7 0 00-2 1.200l-2.400-1-2 3.400 2 1.600a7 7 0 000 2.400l-2 1.600 2 3.400 2.400-1a7 7 0 002 1.200L10 21h4l.5-2.600a7 7 0 002-1.200l2.400 1 2-3.400-2-1.600c.1-.4.1-.8.1-1.200z"};
+const Icon=({n})=>html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P[n]}/></svg>`;
+const LOGO_SRC="data:image/png;base64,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";
+const Logo=()=>html`<img class="logo" src=${LOGO_SRC} alt="WORK OS" width="40" height="40"/>`;
+
+const ORDER=["home","workout","nutrition","settings"];
+const readHash=()=>{const h=location.hash.slice(1);return ORDER.includes(h)?h:"home"};
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const num=x=>Number(String(x).replace(",","."));
+const dayName=(wd,loc)=>new Intl.DateTimeFormat(loc,{weekday:"long"}).format(new Date(2024,0,7+wd));
+const li=s=>LANGS.find(l=>l[0]===s.lang);
+
+/* ---------- onboarding / profile form ---------- */
+const Seg=({v,o,on,label})=>html`<div class="field"><span>${label}</span><div class="row">${o.map(([k,l])=>html`<button type="button" key=${k} class="btn" aria-pressed=${v===k} onClick=${()=>on(k)}>${l}</button>`)}</div></div>`;
+const Gate=({t,init,onSave,onCancel})=>{
+  const [f,setF]=useState(init||{name:"",age:"",sex:"m",height:"",weight:"",activity:2,goal:"maintain",days:3,level:"beg",equip:"home"});
+  const [err,setErr]=useState({});
+  const set=k=>v=>setF(x=>({...x,[k]:v}));
+  const g=t.g;
+  const submit=()=>{
+    const e={},name=String(f.name).trim(),age=num(f.age),h=num(f.height),w=num(f.weight);
+    if(!name||name.length>40)e.name=g.eName;
+    if(!(Number.isInteger(age)&&age>=13&&age<=80))e.age=g.eAge;
+    if(!(h>=120&&h<=230))e.height=g.eH;
+    if(!(w>=30&&w<=250))e.weight=g.eW;
+    setErr(e);if(Object.keys(e).length)return;
+    onSave({...f,name,age,height:Math.round(h),weight:Math.round(w*10)/10});
+  };
+  const Field=({k,label,mode})=>html`<label class="field"><span>${label}</span><input type="text" inputMode=${mode||"text"} maxLength="40" value=${f[k]} onInput=${e=>set(k)(e.target.value)}/>${err[k]&&html`<p class="msg err" role="alert">${err[k]}</p>`}</label>`;
+  const minor=num(f.age)>=13&&num(f.age)<18;
+  return html`<div class="wrap" style=${{maxWidth:640}}>
+    <h1>${g.title}</h1><p class="sub">${g.sub}</p>
+    <div class="card">
+      ${Field({k:"name",label:g.name})}
+      <div class="grid three" style=${{gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))"}}>
+        ${Field({k:"age",label:g.age,mode:"numeric"})}${Field({k:"height",label:g.height,mode:"numeric"})}${Field({k:"weight",label:g.weight,mode:"decimal"})}</div>
+      <${Seg} label=${g.sex} v=${f.sex} on=${set("sex")} o=${[["m",g.m],["f",g.f]]}/>
+      <${Seg} label=${g.activity} v=${f.activity} on=${set("activity")} o=${[[1,g.a1],[2,g.a2],[3,g.a3],[4,g.a4]]}/>
+      <${Seg} label=${g.goal} v=${f.goal} on=${set("goal")} o=${[["lose",g.lose],["maintain",g.maintain],["gain",g.gain]]}/>
+      ${minor&&f.goal==="lose"&&html`<p class="note">${g.minor}</p>`}
+      <${Seg} label=${g.days} v=${f.days} on=${set("days")} o=${[2,3,4,5,6].map(n=>[n,String(n)])}/>
+      <${Seg} label=${g.level} v=${f.level} on=${set("level")} o=${[["beg",g.beg],["int",g.int]]}/>
+      <${Seg} label=${g.equip} v=${f.equip} on=${set("equip")} o=${[["home",g.home],["gym",g.gym]]}/>
+      <div class="row"><button class="btn gold" onClick=${submit}>${init?g.save:g.start}</button>${onCancel&&html`<button class="btn" onClick=${onCancel}>${g.cancel}</button>`}</div>
+    </div></div>`;
+};
+
+/* ---------- views ---------- */
+const Dashboard=({s,t,go,update})=>{
+  const p=s.profile,c=calc(p),L=li(s),now=new Date(),h=now.getHours();
+  const greet=h<12?t.morning:h<18?t.afternoon:t.evening;
+  const date=new Intl.DateTimeFormat(L[2],{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+  const today=s.plan&&s.plan.days.find(d=>d.wd===now.getDay());
+  const tk=dkey(now),isDone=s.done.includes(tk);
+  const off=(now.getDay()+6)%7,wk=[...Array(7)].map((_,i)=>dkey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-off+i)));
+  const wdone=s.done.filter(x=>wk.includes(x)).length,wtot=s.plan?s.plan.days.length:0;
+  const pct=wtot?Math.min(100,Math.round(wdone/wtot*100)):0;
+  const toggle=()=>update({done:isDone?s.done.filter(x=>x!==tk):[...s.done,tk]});
+  return html`<div class="wrap"><h1>${greet}, ${p.name}</h1><p class="sub">${date}</p>
+  <div class="grid three">
+    <section class="card span"><h2>${t.today}</h2>
+      ${today?html`<div class="big" style=${{fontSize:30}}>${t.types[today.type]}</div>
+        <p class="empty" style=${{margin:"8px 0 16px"}}>${t.trainToday} · ${today.ex.length}</p>
+        <div class="row"><button class="btn gold" onClick=${toggle}>${isDone?t.undo:t.markDone}</button><button class="btn" onClick=${()=>go("workout")}>${t.open}</button></div>`
+      :html`<p class="empty">${t.restDay}</p>`}</section>
+    <section class="card"><h2>${t.week}</h2><div class="big">${wdone}<small style=${{fontSize:16,color:"var(--muted)",fontFamily:"var(--sans)"}}> / ${wtot} ${t.sessions}</small></div>
+      <div class="bar" role="progressbar" aria-valuenow=${pct} aria-valuemin="0" aria-valuemax="100"><i style=${{width:pct+"%"}}></i></div></section>
+    <section class="card"><h2>${t.target}</h2><div class="big">${c.kcal}<small style=${{fontSize:16,color:"var(--muted)",fontFamily:"var(--sans)"}}> ${t.n.kc}</small></div>
+      <p class="empty" style=${{marginTop:8}}>${t.protein} ${c.protein} ${t.n.g}</p></section>
+    <section class="card"><h2>${t.water}</h2><div class="big">${c.water}<small style=${{fontSize:16,color:"var(--muted)",fontFamily:"var(--sans)"}}> ${t.n.lit}</small></div>
+      <p class="empty" style=${{marginTop:8}}>${t.bmi} ${c.bmi}</p></section>
+  </div></div>`;
+};
+
+const Workout=({s,t,update})=>{
+  const p=s.profile,L=li(s),plan=s.plan,c=calc(p);
+  const shuffleIt=()=>update({plan:generate(p,Math.floor(Math.random()*1e9))});
+  return html`<div class="wrap"><h1>${t.plan}</h1><p class="sub">${t.howto}</p>
+    <div class="row" style=${{marginBottom:16}}><button class="btn" onClick=${shuffleIt}>${t.regen}</button></div>
+    <div class="grid">
+    ${plan.days.map((d,i)=>html`<section key=${i} class="card"><h2>${dayName(d.wd,L[2])} · ${t.types[d.type]}</h2>
+      <p class="empty" style=${{marginBottom:12}}>${t.warm}</p>
+      ${d.ex.map((e,j)=>html`<div key=${j} style=${{display:"flex",justifyContent:"space-between",gap:12,padding:"10px 0",borderTop:"1px solid var(--line)"}}>
+        <span>${EX[e.id][L[3]]}</span><span style=${{color:"var(--accent)",whiteSpace:"nowrap"}}>${e.sets} × ${e.reps}</span></div>`)}
+      <p class="empty" style=${{marginTop:12}}>${t.rest} ${plan.rest}s · ${c.goal==="lose"?t.finLose:t.finOther}</p></section>`)}
+    </div></div>`;
+};
+
+const Nutrition=({s,t,update})=>{
+  const p=s.profile,c=calc(p),n=t.n;const [w,setW]=useState(String(p.weight)),[e,setE]=useState("");
+  const apply=()=>{const v=num(w);if(!(v>=30&&v<=250)){setE(t.g.eW);return}setE("");update({profile:{...p,weight:Math.round(v*10)/10}})};
+  const meals=[[n.b,.25],[n.l,.35],[n.d,.30],[n.s,.10]];
+  const Row=(l,v,u)=>html`<div style=${{display:"flex",justifyContent:"space-between",padding:"9px 0",borderTop:"1px solid var(--line)"}}><span>${l}</span><b style=${{color:"var(--accent)"}}>${v} ${u}</b></div>`;
+  return html`<div class="wrap"><h1>${n.title}</h1><p class="sub">${n.est}</p>
+    ${c.note&&html`<p class="note">${c.note==="limited"?n.limited:n.floor}</p>`}
+    <div class="grid">
+      <section class="card"><h2>${n.kcal}</h2><div class="big">${c.kcal} <small style=${{fontSize:16,color:"var(--muted)",fontFamily:"var(--sans)"}}>${n.kc}</small></div>
+        ${Row(n.bmr,c.bmr,n.kc)}${Row(n.tdee,c.tdee,n.kc)}</section>
+      <section class="card"><h2>${t.protein} · ${n.carbs} · ${n.fat}</h2>
+        ${Row(t.protein,c.protein,n.g)}${Row(n.carbs,c.carbs,n.g)}${Row(n.fat,c.fat,n.g)}${Row(n.sugar,c.sugar,n.g)}${Row(n.fiber,c.fiber,n.g)}${Row(t.water,c.water,n.lit)}${Row(t.bmi,c.bmi,"")}</section>
+      <section class="card"><h2>${n.meals}</h2>${meals.map(([l,f])=>html`<div key=${l} style=${{display:"flex",justifyContent:"space-between",padding:"9px 0",borderTop:"1px solid var(--line)"}}><span>${l}</span><span style=${{color:"var(--accent)"}}>${Math.round(c.kcal*f)} ${n.kc} · ${Math.round(c.protein*f)} ${n.g} ${t.protein}</span></div>`)}</section>
+      <section class="card"><h2>${n.updW}</h2><div class="row"><input type="text" inputMode="decimal" style=${{maxWidth:140}} value=${w} onInput=${x=>setW(x.target.value)}/><button class="btn gold" onClick=${apply}>${n.apply}</button></div>
+        ${e&&html`<p class="msg err" role="alert">${e}</p>`}
+        <h2 style=${{marginTop:24}}>${n.how}</h2><p class="empty">${n.howText}</p></section>
+    </div></div>`;
+};
+
+const Settings=({s,t,update,replaceAll,resetAll,onEdit})=>{
+  const [out,setOut]=useState(""),[inp,setInp]=useState(""),[msg,setMsg]=useState(null),[ask,setAsk]=useState(false);
+  const fileRef=useRef(null),x=t.s,say=(text,kind)=>setMsg({text,kind});
+  const doExport=()=>{setOut(JSON.stringify({app:"work-os",...s},null,2));setMsg(null)};
+  const doCopy=async()=>{try{await navigator.clipboard.writeText(out);say(x.copied,"ok")}catch(e){say(x.copyFail,"err")}};
+  const doRestore=async()=>{try{const o=JSON.parse(inp);if(!o||o.app!=="work-os")throw 0;const n=normalize(o);await replaceAll(n);setInp("");say(x.restored,"ok")}catch(e){say(x.bad,"err")}};
+  const onFile=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>5e6){say(x.bad,"err");return}
+    const r=new FileReader();r.onload=()=>setInp(String(r.result));r.onerror=()=>say(x.bad,"err");r.readAsText(f);e.target.value=""};
+  return html`<div class="wrap"><h1>${t.nav.settings}</h1><p class="sub"> </p><div class="grid">
+    <section class="card"><h2>${x.lang}</h2><div class="row">${LANGS.map(l=>html`<button key=${l[0]} class="btn" aria-pressed=${s.lang===l[0]} onClick=${()=>update({lang:l[0]})}>${l[1]}</button>`)}</div>
+      <div style=${{marginTop:24}}><button class="btn" onClick=${onEdit}>${x.edit}</button></div></section>
+    <section class="card"><h2>${x.data}</h2><p class="note">${x.note}</p>
+      <div class="row"><button class="btn gold" onClick=${doExport}>${x.export}</button>${out&&html`<button class="btn" onClick=${doCopy}>${x.copy}</button>`}</div>
+      ${out&&html`<textarea readOnly value=${out} dir="ltr" aria-label=${x.export} style=${{marginTop:12}}></textarea>`}</section>
+    <section class="card span"><h2>${x.import}</h2>
+      <textarea dir="ltr" value=${inp} placeholder=${x.ph} onInput=${e=>setInp(e.target.value)} aria-label=${x.import}></textarea>
+      <div class="row" style=${{marginTop:12}}><input ref=${fileRef} type="file" accept=".json,application/json,text/plain" hidden onChange=${onFile}/>
+        <button class="btn" onClick=${()=>fileRef.current.click()}>${x.file}</button><button class="btn gold" disabled=${!inp.trim()} onClick=${doRestore}>${x.restore}</button></div>
+      ${msg&&html`<p class=${"msg "+msg.kind} role="status">${msg.text}</p>`}
+      <div style=${{marginTop:32,borderTop:"1px solid var(--line)",paddingTop:24}}>
+        ${!ask?html`<button class="btn danger" onClick=${()=>setAsk(true)}>${x.reset}</button>`:html`<p class="msg err" role="alert">${x.ask}</p>
+          <div class="row" style=${{marginTop:12}}><button class="btn danger" onClick=${async()=>{await resetAll();setAsk(false);setOut("");setInp("")}}>${x.yes}</button><button class="btn" onClick=${()=>setAsk(false)}>${x.cancel}</button></div>`}</div></section>
+  </div></div>`;
+};
+
+/* ---------- shell ---------- */
+const App=()=>{
+  const [s,setS]=useState(null),[view,setView]=useState(readHash()),[saveErr,setSaveErr]=useState(false),[editing,setEditing]=useState(false);
+  const ready=useRef(false);
+  useEffect(()=>{let live=true;DB.get().then(v=>{if(live)setS(normalize(v))}).catch(()=>{if(live){setS(normalize({}));setSaveErr(true)}});return()=>{live=false}},[]);
+  useEffect(()=>{const f=()=>setView(readHash());window.addEventListener("hashchange",f);return()=>window.removeEventListener("hashchange",f)},[]);
+  useEffect(()=>{if(!s)return;document.documentElement.lang=s.lang;document.documentElement.dir=s.lang==="ar"?"rtl":"ltr";
+    if(!ready.current){ready.current=true;return}
+    const id=setTimeout(()=>{DB.set(s).then(()=>setSaveErr(false)).catch(()=>setSaveErr(true))},250);return()=>clearTimeout(id)},[s]);
+  const update=useCallback(p=>setS(x=>({...x,...p})),[]);
+  const replaceAll=async n=>{await DB.set(n);setS(n)};
+  const resetAll=async()=>{try{await DB.clear()}catch(e){}setS(normalize({}));setEditing(false)};
+  const go=k=>{location.hash=k==="home"?"":k;setView(k);window.scrollTo(0,0)};
+  if(!s)return html`<div class="main"><p class="empty">Loading…</p></div>`;
+  const t=T[s.lang];
+  if(!s.profile||editing){
+    return html`<main class="main"><div class="mtop" style=${{display:"flex"}}><${Logo}/><span>WORK <b style=${{color:"var(--accent)",fontWeight:600}}>OS</b></span></div>
+      <${Gate} t=${t} init=${s.profile} onCancel=${s.profile?()=>setEditing(false):null}
+        onSave=${p=>{update({profile:p,plan:generate(p,Math.floor(Math.random()*1e9))});setEditing(false);go("home")}}/></main>`;
+  }
+  const nav=()=>ORDER.map(k=>html`<button key=${k} class="nav-btn" aria-current=${view===k?"page":undefined} onClick=${()=>go(k)}><${Icon} n=${k}/><span>${t.nav[k]}</span></button>`);
+  return html`<div class="app"><nav class="side" aria-label="Main"><div class="brand"><${Logo}/><span>WORK <b>OS</b></span></div>${nav()}</nav>
+    <main class="main"><div class="mtop"><${Logo}/><span>WORK <b style=${{color:"var(--accent)",fontWeight:600}}>OS</b></span></div>
+      ${saveErr&&html`<div class="note" role="alert" style=${{borderColor:"var(--danger)",color:"var(--danger)"}}>${t.saveErr}</div>`}
+      ${view==="home"?html`<${Dashboard} s=${s} t=${t} go=${go} update=${update}/>`
+        :view==="workout"?html`<${Workout} s=${s} t=${t} update=${update}/>`
+        :view==="nutrition"?html`<${Nutrition} s=${s} t=${t} update=${update}/>`
+        :html`<${Settings} s=${s} t=${t} update=${update} replaceAll=${replaceAll} resetAll=${resetAll} onEdit=${()=>setEditing(true)}/>`}
+    </main><nav class="bottom" aria-label="Main">${nav()}</nav></div>`;
+};
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+
+</script>
+</body>
+</html>

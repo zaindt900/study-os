@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDY OS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 101 101'%3E%3Crect width='101' height='101' rx='22' fill='%23101010'/%3E%3Cg transform='translate(14 14) scale(.72)' fill='none' stroke-linejoin='round'%3E%3Cg transform='translate(2.8 2.8)' stroke='%236B5B2D'%3E%3Ccircle cx='33.5' cy='33.5' r='29.6' stroke-width='7.7'/%3E%3Cpath d='M56.7 56.7L67.8 67.8' stroke-width='7'/%3E%3Cpolygon points='72.9,60.4 97.2,84.4 84.4,97.2 60.4,73.3' fill='%236B5B2D' stroke-width='2'/%3E%3C/g%3E%3Cg stroke='%23F8D65C'%3E%3Ccircle cx='33.5' cy='33.5' r='29.6' stroke-width='7.7'/%3E%3Cpath d='M16.6 33.9A17 17 0 0 0 33.9 50.8' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M56.7 56.7L67.8 67.8' stroke-width='7'/%3E%3Cpolygon points='72.9,60.4 97.2,84.4 84.4,97.2 60.4,73.3' fill='%23F8D65C' stroke-width='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101010;--bg2:#1B1B1B;--accent:#D8B66B;--text:#FFFFFF;--muted:#A0A0A0;
+  --line:rgba(255,255,255,.08);--danger:#E5736B;--ok:#8FBF8F;
+  --r:18px;--r-sm:12px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;
+  --serif:"Fraunces","Georgia",serif;--sans:"Manrope","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[dir=rtl] body,[dir=rtl] .serif{font-family:"Noto Sans Arabic",var(--sans)}
+#root{min-height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+
+/* layout */
+.app{display:flex;min-height:100vh}
+.side{position:sticky;top:0;align-self:flex-start;height:100vh;width:248px;flex:none;background:var(--bg2);border-inline-end:1px solid var(--line);padding:var(--s3) var(--s2);display:none;flex-direction:column;gap:4px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;padding:4px 12px var(--s3);color:var(--text)}
+.logo{width:36px;height:36px;flex:none}
+.mtop{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;margin-bottom:var(--s2)}
+.mtop .logo{width:30px;height:30px}
+@media (min-width:900px){.mtop{display:none}}
+.brand b{color:var(--accent);font-weight:600}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:var(--r-sm);color:var(--muted);cursor:pointer;text-align:start;transition:background .15s,color .15s}
+.nav-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-btn[aria-current=page]{background:rgba(216,182,107,.12);color:var(--accent)}
+.nav-btn svg{width:20px;height:20px;flex:none}
+.main{flex:1;min-width:0;padding:var(--s3) var(--s2) 104px}
+.wrap{max-width:1040px;margin:0 auto}
+.bottom{position:fixed;inset:auto 0 0 0;background:rgba(27,27,27,.96);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;scrollbar-width:none}
+.bottom::-webkit-scrollbar{display:none}
+.bottom .nav-btn{flex:1 0 64px;flex-direction:column;gap:3px;padding:8px 4px;font-size:11px;text-align:center;min-height:52px;justify-content:center}
+@media (min-width:640px){.main{padding:var(--s3) var(--s3) 104px}}
+@media (min-width:900px){.side{display:flex}.bottom{display:none}.main{padding:var(--s4) var(--s4)}}
+
+/* components */
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}
+h2{font-size:16px;font-weight:600;margin:0 0 var(--s1)}
+.sub{color:var(--muted);margin:0 0 var(--s3)}
+.grid{display:grid;gap:var(--s2);grid-template-columns:1fr}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+.card.span{grid-column:1/-1}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--accent)}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:var(--s2)}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-sm);border:1px solid var(--line);background:transparent;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:rgba(216,182,107,.5)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#101010;font-weight:600}
+.btn.gold:hover{background:#e3c780}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover{border-color:var(--danger)}
+.btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(216,182,107,.1)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.field{display:block;margin-bottom:var(--s2)}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text],textarea{width:100%;min-height:44px;padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm)}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;resize:vertical}
+.msg{margin-top:var(--s1);font-size:14px}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--danger)}
+.note{border-inline-start:2px solid var(--accent);padding:4px var(--s2);color:var(--muted);font-size:14px;margin:var(--s2) 0}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s1)}
+@media (min-width:640px){.actions{grid-template-columns:repeat(4,1fr)}}
+.actions .btn{flex-direction:column;min-height:76px;gap:6px;font-size:13px;color:var(--text)}
+.actions svg{width:20px;height:20px;color:var(--accent)}
+.stage{display:inline-block;margin-top:var(--s2);font-size:13px;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef,useCallback}=React;
+const html=htm.bind(React.createElement);
+
+/* ---------- i18n ---------- */
+const T={
+en:{
+ nav:{home:"Home",schedule:"Schedule",subjects:"Subjects",tasks:"Tasks",exams:"Exams",timer:"Timer",notes:"Notes",stats:"Statistics",settings:"Settings"},
+ morning:"Good morning",afternoon:"Good afternoon",evening:"Good evening",
+ welcomeSub:"Here is where your study day stands.",
+ progress:"Today's study",ofGoal:"of 2 h goal",sched:"Today's schedule",exams:"Upcoming exams",assign:"Pending assignments",quick:"Quick actions",
+ noClasses:"No classes yet. Add your timetable in Schedule.",noExams:"No exams yet. Add one in Exams.",noTasks:"Nothing pending. Add an assignment in Tasks.",
+ qa:{tasks:"Add task",exams:"Add exam",timer:"Start timer",notes:"New note"},
+ soon:"This section is built in a later stage.",
+ setLang:"Language",setName:"Your name",setNamePh:"Enter your name",setNotif:"Study reminders",setNotifHelp:"Saved as a preference. Reminders are wired up in the timer stage.",
+ data:"Your data",dataNote:"Everything is stored in this browser on this device. It does not sync between devices, so export a backup before switching phones or clearing browser data.",
+ export:"Create backup",copy:"Copy",copied:"Copied to clipboard.",copyFail:"Copy failed. Select the text and copy it manually.",
+ import:"Restore from backup",importPh:"Paste backup text here, or choose a file",chooseFile:"Choose file",restore:"Restore",
+ restored:"Backup restored.",badBackup:"This is not a valid STUDY OS backup.",
+ reset:"Reset all data",resetAsk:"Delete everything on this device? This cannot be undone.",resetYes:"Yes, delete all",cancel:"Cancel",resetDone:"All data deleted.",
+ saveErr:"Could not save to this browser's storage. Your changes may be lost when you close the tab.",loading:"Loading…",
+ theme:"Theme",themeDark:"Dark luxury",themeNote:"More themes arrive with the final polish stage."
+},
+ar:{
+ nav:{home:"الرئيسية",schedule:"الجدول",subjects:"المواد",tasks:"المهام",exams:"الامتحانات",timer:"المؤقت",notes:"الملاحظات",stats:"الإحصائيات",settings:"الإعدادات"},
+ morning:"صباح الخير",afternoon:"مساء الخير",evening:"مساء الخير",
+ welcomeSub:"هذا وضع يومك الدراسي حتى الآن.",
+ progress:"دراسة اليوم",ofGoal:"من هدف ساعتين",sched:"جدول اليوم",exams:"الامتحانات القادمة",assign:"الواجبات المعلّقة",quick:"إجراءات سريعة",
+ noClasses:"لا توجد حصص بعد. أضف جدولك من قسم الجدول.",noExams:"لا توجد امتحانات بعد. أضف واحدًا من قسم الامتحانات.",noTasks:"لا شيء معلّق. أضف واجبًا من قسم المهام.",
+ qa:{tasks:"إضافة مهمة",exams:"إضافة امتحان",timer:"ابدأ المؤقت",notes:"ملاحظة جديدة"},
+ soon:"سيتم بناء هذا القسم في مرحلة لاحقة.",
+ setLang:"اللغة",setName:"اسمك",setNamePh:"اكتب اسمك",setNotif:"تذكيرات الدراسة",setNotifHelp:"يُحفظ كإعداد فقط. تُفعَّل التذكيرات في مرحلة المؤقت.",
+ data:"بياناتك",dataNote:"كل شيء يُحفظ داخل هذا المتصفح على هذا الجهاز ولا يتزامن بين الأجهزة، لذلك أنشئ نسخة احتياطية قبل تغيير الهاتف أو مسح بيانات المتصفح.",
+ export:"إنشاء نسخة احتياطية",copy:"نسخ",copied:"تم النسخ.",copyFail:"تعذّر النسخ. حدّد النص وانسخه يدويًا.",
+ import:"استعادة من نسخة احتياطية",importPh:"الصق نص النسخة هنا أو اختر ملفًا",chooseFile:"اختيار ملف",restore:"استعادة",
+ restored:"تمت استعادة النسخة الاحتياطية.",badBackup:"هذه ليست نسخة احتياطية صالحة لـ STUDY OS.",
+ reset:"مسح كل البيانات",resetAsk:"هل تريد حذف كل شيء على هذا الجهاز؟ لا يمكن التراجع.",resetYes:"نعم، احذف الكل",cancel:"إلغاء",resetDone:"تم حذف كل البيانات.",
+ saveErr:"تعذّر الحفظ في تخزين المتصفح. قد تضيع تغييراتك عند إغلاق التبويب.",loading:"جارٍ التحميل…",
+ theme:"المظهر",themeDark:"الفخامة الداكنة",themeNote:"ستُضاف مظاهر أخرى في مرحلة التحسين النهائي."
+},
+tr:{
+ nav:{home:"Ana sayfa",schedule:"Program",subjects:"Dersler",tasks:"Görevler",exams:"Sınavlar",timer:"Zamanlayıcı",notes:"Notlar",stats:"İstatistikler",settings:"Ayarlar"},
+ morning:"Günaydın",afternoon:"İyi günler",evening:"İyi akşamlar",
+ welcomeSub:"Bugünkü çalışma durumun burada.",
+ progress:"Bugünkü çalışma",ofGoal:"2 saatlik hedefin",sched:"Bugünün programı",exams:"Yaklaşan sınavlar",assign:"Bekleyen ödevler",quick:"Hızlı işlemler",
+ noClasses:"Henüz ders yok. Programını Program bölümünde ekle.",noExams:"Henüz sınav yok. Sınavlar bölümünden ekle.",noTasks:"Bekleyen bir şey yok. Görevler bölümünden ödev ekle.",
+ qa:{tasks:"Görev ekle",exams:"Sınav ekle",timer:"Zamanlayıcıyı başlat",notes:"Yeni not"},
+ soon:"Bu bölüm sonraki aşamada yapılacak.",
+ setLang:"Dil",setName:"Adın",setNamePh:"Adını yaz",setNotif:"Çalışma hatırlatıcıları",setNotifHelp:"Yalnızca tercih olarak kaydedilir. Hatırlatıcılar zamanlayıcı aşamasında bağlanır.",
+ data:"Verilerin",dataNote:"Her şey bu cihazda, bu tarayıcıda saklanır. Cihazlar arasında eşitlenmez; telefon değiştirmeden veya tarayıcı verilerini silmeden önce yedek al.",
+ export:"Yedek oluştur",copy:"Kopyala",copied:"Panoya kopyalandı.",copyFail:"Kopyalanamadı. Metni seçip elle kopyala.",
+ import:"Yedekten geri yükle",importPh:"Yedek metnini buraya yapıştır veya dosya seç",chooseFile:"Dosya seç",restore:"Geri yükle",
+ restored:"Yedek geri yüklendi.",badBackup:"Bu geçerli bir STUDY OS yedeği değil.",
+ reset:"Tüm verileri sıfırla",resetAsk:"Bu cihazdaki her şey silinsin mi? Bu işlem geri alınamaz.",resetYes:"Evet, hepsini sil",cancel:"Vazgeç",resetDone:"Tüm veriler silindi.",
+ saveErr:"Tarayıcı depolamasına kaydedilemedi. Sekmeyi kapatırsan değişiklikler kaybolabilir.",loading:"Yükleniyor…",
+ theme:"Tema",themeDark:"Koyu lüks",themeNote:"Diğer temalar son cilalama aşamasında gelecek."
+}};
+const LANGS=[["en","English","en-GB"],["ar","العربية","ar"],["tr","Türkçe","tr-TR"]];
+
+/* ---------- IndexedDB (single key-value store) ---------- */
+const DB={
+  open(){return new Promise((res,rej)=>{
+    if(!window.indexedDB){rej(new Error("IndexedDB unavailable"));return}
+    const q=indexedDB.open("study-os",1);
+    q.onupgradeneeded=()=>q.result.createObjectStore("kv");
+    q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);
+  })},
+  async get(){const db=await this.open();return new Promise((res,rej)=>{const r=db.transaction("kv").objectStore("kv").get("state");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async set(v){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,"state");t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+  async clear(){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").clear();t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+};
+const DEFAULTS={v:1,lang:"en",name:"",notify:false,theme:"dark",subjects:[],classes:[],tasks:[],exams:[],sessions:[],notes:[]};
+const normalize=o=>({...DEFAULTS,...o,lang:T[o&&o.lang]?o.lang:"en",name:String((o&&o.name)||"").slice(0,60)});
+
+/* ---------- icons ---------- */
+const P={
+ home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",schedule:"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4",
+ subjects:"M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11",tasks:"M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
+ exams:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",timer:"M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M9 2h6",
+ notes:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",stats:"M4 20V10M10 20V4M16 20v-7M22 20H2",settings:"M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 000 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"
+};
+const Icon=({n})=>html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P[n]}/></svg>`;
+
+const Logo=()=>html`<svg class="logo" viewBox="0 0 101 101" fill="none" stroke-linejoin="round" role="img" aria-label="STUDY OS">
+  <g transform="translate(2.8 2.8)" stroke="#6B5B2D">
+    <circle cx="33.5" cy="33.5" r="29.6" stroke-width="7.7"/>
+    <path d="M56.7 56.7L67.8 67.8" stroke-width="7"/>
+    <path d="M16.6 33.9A17 17 0 0 0 33.9 50.8" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="72.9,60.4 97.2,84.4 84.4,97.2 60.4,73.3" fill="#6B5B2D" stroke-width="2"/>
+  </g>
+  <g stroke="#F8D65C">
+    <circle cx="33.5" cy="33.5" r="29.6" stroke-width="7.7"/>
+    <path d="M16.6 33.9A17 17 0 0 0 33.9 50.8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M56.7 56.7L67.8 67.8" stroke-width="7"/>
+    <polygon points="72.9,60.4 97.2,84.4 84.4,97.2 60.4,73.3" fill="#F8D65C" stroke-width="2"/>
+  </g></svg>`;
+
+const ORDER=["home","schedule","subjects","tasks","exams","timer","notes","stats","settings"];
+const readHash=()=>{const h=location.hash.slice(1);return ORDER.includes(h)?h:"home"};
+
+/* ---------- views ---------- */
+const Dashboard=({s,t,go})=>{
+  const h=new Date().getHours();
+  const greet=h<12?t.morning:h<18?t.afternoon:t.evening;
+  const loc=LANGS.find(l=>l[0]===s.lang)[2];
+  const date=new Intl.DateTimeFormat(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+  const todayKey=new Date().toDateString();
+  const mins=s.sessions.filter(x=>new Date(x.at).toDateString()===todayKey).reduce((a,x)=>a+(x.minutes||0),0);
+  const pct=Math.min(100,Math.round(mins/120*100));
+  const day=new Date().getDay();
+  const todays=s.classes.filter(c=>c.day===day);
+  const pending=s.tasks.filter(x=>!x.done);
+  const soon=s.exams.filter(x=>new Date(x.date)>=new Date(todayKey)).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  return html`<div class="wrap">
+    <h1>${greet}${s.name?", "+s.name:""}</h1>
+    <p class="sub">${date}. ${t.welcomeSub}</p>
+    <div class="grid three">
+      <section class="card"><h2>${t.progress}</h2><div class="big">${mins} <small style=${{fontSize:16,color:"var(--muted)",fontFamily:"var(--sans)"}}>min</small></div>
+        <div class="bar" role="progressbar" aria-valuenow=${pct} aria-valuemin="0" aria-valuemax="100"><i style=${{width:pct+"%"}}></i></div>
+        <p class="empty" style=${{marginTop:8}}>${pct}% ${t.ofGoal}</p></section>
+      <section class="card"><h2>${t.sched}</h2>${todays.length?todays.map(c=>html`<p key=${c.id} class="empty">${c.name}</p>`):html`<p class="empty">${t.noClasses}</p>`}</section>
+      <section class="card"><h2>${t.exams}</h2>${soon.length?soon.slice(0,3).map(e=>html`<p key=${e.id} class="empty">${e.name}</p>`):html`<p class="empty">${t.noExams}</p>`}</section>
+      <section class="card span"><h2>${t.assign}</h2>${pending.length?pending.slice(0,5).map(x=>html`<p key=${x.id} class="empty">${x.title}</p>`):html`<p class="empty">${t.noTasks}</p>`}</section>
+      <section class="card span"><h2>${t.quick}</h2><div class="actions">
+        ${["tasks","exams","timer","notes"].map(k=>html`<button key=${k} class="btn" onClick=${()=>go(k)}><${Icon} n=${k}/>${t.qa[k]}</button>`)}
+      </div></section>
+    </div></div>`;
+};
+
+const Placeholder=({k,t})=>html`<div class="wrap"><h1>${t.nav[k]}</h1><p class="sub">${t.soon}</p>
+  <div class="card"><p class="empty">${t.soon}</p></div></div>`;
+
+const Settings=({s,t,update,replaceAll,resetAll})=>{
+  const [out,setOut]=useState("");const [inp,setInp]=useState("");
+  const [msg,setMsg]=useState(null);const [ask,setAsk]=useState(false);
+  const fileRef=useRef(null);
+  const say=(text,kind)=>setMsg({text,kind});
+  const doExport=()=>{setOut(JSON.stringify({app:"study-os",...s},null,2));setMsg(null)};
+  const doCopy=async()=>{try{await navigator.clipboard.writeText(out);say(t.copied,"ok")}catch(e){say(t.copyFail,"err")}};
+  const doRestore=async()=>{
+    try{const o=JSON.parse(inp);if(!o||o.app!=="study-os"||typeof o!=="object")throw 0;
+      await replaceAll(normalize(o));setInp("");say(t.restored,"ok")}catch(e){say(t.badBackup,"err")}
+  };
+  const onFile=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+    if(f.size>5e6){say(t.badBackup,"err");return}
+    const r=new FileReader();r.onload=()=>setInp(String(r.result));r.onerror=()=>say(t.badBackup,"err");r.readAsText(f);e.target.value=""};
+  return html`<div class="wrap"><h1>${t.nav.settings}</h1><p class="sub"> </p>
+  <div class="grid">
+    <section class="card"><h2>${t.setLang}</h2><div class="row">
+      ${LANGS.map(l=>html`<button key=${l[0]} class="btn" aria-pressed=${s.lang===l[0]} onClick=${()=>update({lang:l[0]})}>${l[1]}</button>`)}</div>
+      <label class="field" style=${{marginTop:16}}><span>${t.setName}</span>
+        <input type="text" maxlength="60" value=${s.name} placeholder=${t.setNamePh} onChange=${e=>update({name:e.target.value.trim().slice(0,60)})} onInput=${e=>update({name:e.target.value.slice(0,60)})}/></label></section>
+    <section class="card"><h2>${t.theme}</h2><div class="row"><button class="btn" aria-pressed="true">${t.themeDark}</button></div>
+      <p class="empty" style=${{marginTop:12}}>${t.themeNote}</p>
+      <div class="switch" style=${{marginTop:24}}><div><h2 style=${{margin:0}}>${t.setNotif}</h2><p class="empty">${t.setNotifHelp}</p></div>
+        <button class="btn" role="switch" aria-checked=${s.notify} aria-pressed=${s.notify} onClick=${()=>update({notify:!s.notify})}>${s.notify?"On":"Off"}</button></div></section>
+    <section class="card span"><h2>${t.data}</h2><p class="note">${t.dataNote}</p>
+      <div class="row"><button class="btn gold" onClick=${doExport}>${t.export}</button>
+        ${out&&html`<button class="btn" onClick=${doCopy}>${t.copy}</button>`}</div>
+      ${out&&html`<textarea readOnly value=${out} dir="ltr" aria-label=${t.export} style=${{marginTop:12}}></textarea>`}
+      <h2 style=${{marginTop:24}}>${t.import}</h2>
+      <textarea dir="ltr" value=${inp} placeholder=${t.importPh} onInput=${e=>setInp(e.target.value)} aria-label=${t.import}></textarea>
+      <div class="row" style=${{marginTop:12}}>
+        <input ref=${fileRef} type="file" accept=".json,application/json,text/plain" hidden onChange=${onFile}/>
+        <button class="btn" onClick=${()=>fileRef.current.click()}>${t.chooseFile}</button>
+        <button class="btn gold" disabled=${!inp.trim()} onClick=${doRestore}>${t.restore}</button></div>
+      ${msg&&html`<p class=${"msg "+msg.kind} role="status">${msg.text}</p>`}
+      <div style=${{marginTop:32,borderTop:"1px solid var(--line)",paddingTop:24}}>
+        ${!ask?html`<button class="btn danger" onClick=${()=>setAsk(true)}>${t.reset}</button>`:html`
+          <p class="msg err" role="alert">${t.resetAsk}</p>
+          <div class="row" style=${{marginTop:12}}>
+            <button class="btn danger" onClick=${async()=>{await resetAll();setAsk(false);setOut("");setInp("");say(t.resetDone,"ok")}}>${t.resetYes}</button>
+            <button class="btn" onClick=${()=>setAsk(false)}>${t.cancel}</button></div>`}
+      </div></section>
+  </div></div>`;
+};
+
+/* ---------- app shell ---------- */
+const App=()=>{
+  const [s,setS]=useState(null);
+  const [view,setView]=useState(readHash());
+  const [saveErr,setSaveErr]=useState(false);
+  const ready=useRef(false);
+
+  useEffect(()=>{let live=true;
+    DB.get().then(v=>{if(live){setS(normalize(v||{}));}}).catch(()=>{if(live){setS(normalize({}));setSaveErr(true)}});
+    return()=>{live=false}},[]);
+  useEffect(()=>{const f=()=>setView(readHash());window.addEventListener("hashchange",f);return()=>window.removeEventListener("hashchange",f)},[]);
+  useEffect(()=>{if(!s)return;
+    document.documentElement.lang=s.lang;document.documentElement.dir=s.lang==="ar"?"rtl":"ltr";
+    if(!ready.current){ready.current=true;return}
+    const id=setTimeout(()=>{DB.set(s).then(()=>setSaveErr(false)).catch(()=>setSaveErr(true))},250);
+    return()=>clearTimeout(id)},[s]);
+
+  const update=useCallback(p=>setS(x=>({...x,...p})),[]);
+  const replaceAll=async n=>{await DB.set(n);setS(n)};
+  const resetAll=async()=>{try{await DB.clear()}catch(e){}setS(normalize({}))};
+  const go=k=>{location.hash=k===("home")?"":k;setView(k);window.scrollTo(0,0)};
+
+  if(!s)return html`<div class="main"><p class="empty">${T.en.loading}</p></div>`;
+  const t=T[s.lang];
+  const nav=cls=>ORDER.map(k=>html`<button key=${k} class="nav-btn" aria-current=${view===k?"page":undefined} onClick=${()=>go(k)}><${Icon} n=${k}/><span>${t.nav[k]}</span></button>`);
+  return html`<div class="app">
+    <nav class="side" aria-label="Main"><div class="brand"><${Logo}/><span>STUDY <b>OS</b></span></div>${nav()}</nav>
+    <main class="main">
+      <div class="mtop"><${Logo}/><span>STUDY <b style=${{color:"var(--accent)",fontWeight:600}}>OS</b></span></div>
+      ${saveErr&&html`<div class="note" role="alert" style=${{borderColor:"var(--danger)",color:"var(--danger)"}}>${t.saveErr}</div>`}
+      ${view==="home"?html`<${Dashboard} s=${s} t=${t} go=${go}/>`
+        :view==="settings"?html`<${Settings} s=${s} t=${t} update=${update} replaceAll=${replaceAll} resetAll=${resetAll}/>`
+        :html`<${Placeholder} k=${view} t=${t}/>`}
+    </main>
+    <nav class="bottom" aria-label="Main">${nav()}</nav>
+  </div>`;
+};
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
